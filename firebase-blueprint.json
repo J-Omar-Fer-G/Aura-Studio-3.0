@@ -1,0 +1,41 @@
+{
+  "entities": {
+    "Booking": {
+      "title": "Booking",
+      "description": "Appointment for aesthetic treatments",
+      "type": "object",
+      "properties": {
+        "service": { "type": "string", "description": "The service ID" },
+        "date": { "type": "string", "format": "date", "description": "YYYY-MM-DD" },
+        "time": { "type": "string", "description": "HH:mm" },
+        "name": { "type": "string" },
+        "email": { "type": "string", "format": "email" },
+        "phone": { "type": "string", "description": "WhatsApp/Phone number" },
+        "status": { "type": "string", "enum": ["confirmed", "cancelled"], "description": "Booking status" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "userId": { "type": "string", "description": "UID of the user who made the booking if authenticated, or null for guests" }
+      },
+      "required": ["service", "date", "time", "name", "email", "status", "createdAt"]
+    },
+    "Admin": {
+      "title": "Admin",
+      "description": "System administrators",
+      "type": "object",
+      "properties": {
+        "email": { "type": "string", "format": "email" },
+        "role": { "type": "string", "enum": ["admin"] }
+      },
+      "required": ["email", "role"]
+    }
+  },
+  "firestore": {
+    "/bookings/{bookingId}": {
+      "schema": "Booking",
+      "description": "Collection of all beauty treatment appointments"
+    },
+    "/admins/{adminId}": {
+      "schema": "Admin",
+      "description": "Whitelisted administrator accounts"
+    }
+  }
+}
